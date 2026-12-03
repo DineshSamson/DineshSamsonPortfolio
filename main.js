@@ -53,3 +53,11 @@ document.querySelectorAll('.unified-heading h2').forEach(heading => {
  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;if(!reduced.matches)draw();});
  canvas.addEventListener('pointerleave',()=>{px=py=0;draw();});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());reduced.addEventListener('change',()=>{stop();draw();start();});resize();start();
 })();
+
+// V2.3 navigation and email contact
+(() => {
+ const links=[...document.querySelectorAll('.navbar-tabs-ul a,.mobile-navbar-tabs-ul a')];
+ function updateNav(){let id='home';for(const link of links){const target=document.getElementById(link.hash.slice(1));if(target&&target.getBoundingClientRect().top<=200)id=target.id;}if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)id='footer';for(const link of links){const active=link.hash==='#'+id;const li=link.parentElement;li.classList.toggle(li.classList.contains('mobile-navbar-tabs-li')?'activeThismobiletab':'activeThistab',active);if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}}
+ window.addEventListener('scroll',updateNav,{passive:true});window.addEventListener('load',updateNav);updateNav();
+ const dialog=document.getElementById('email-dialog');document.querySelector('.email-trigger').addEventListener('click',()=>dialog.showModal());document.getElementById('close-email').addEventListener('click',()=>dialog.close());document.getElementById('copy-email').addEventListener('click',async()=>{const status=document.getElementById('email-status');try{await navigator.clipboard.writeText(document.getElementById('contact-address').textContent);status.textContent='Email copied.';}catch{status.textContent='Please select and copy the email address manually.';}});
+})();
