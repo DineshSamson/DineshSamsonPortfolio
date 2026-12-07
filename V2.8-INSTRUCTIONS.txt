@@ -1,0 +1,1 @@
+Replace index.html, style.css, main.js and merge data/ and projects/ into your existing portfolio. Copy src/hero/weightless-vr.webp into your existing src/hero/ folder. Do not delete other src assets. Run with Live Server. The hero is an animated image, not a rotatable 3D model. Test both themes and mobile. All other V2.7 files are retained.
